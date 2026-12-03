@@ -1,60 +1,238 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recipe Search and Nutrition Analyzer</title>
-
-    <meta name="description" content="Full search for recipes and analysis of full nutrition via WindellCorp web application">
-    <meta name="keywords" content="recipes, nutrition, food search">
-    <meta name="author" content="Ejiroghene Ijabor">
-
-    <link rel="stylesheet" href="styles/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Christmas Wonderland</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div class="logo-container">
-    <a href="index.html"><img src="images/logo.png" alt="Site Logo"></a>
-</div>
-    <header class="header">
-        <br>
-        <br>
-        <h1 class="outlined" >Recipe & Nutrition Analyzer</h1>
-        <p>Search recipes and view full nutrition breakdown</p>
-    </header>
 
-    <section class="search-section" role="search">
-        <label for="searchInput" class="visually-hidden">Search recipes</label>
-
-        <input id="searchInput" type="text" placeholder="Search e.g. chicken, rice, bread"  >
-        <button id="searchBtn" >Search</button>
-        <button id="viewFavoritesBtn"  >Favorites ❤️</button>
-    </section>
-
-    <div id="loadingSpinner" class="loading hidden"  >
-        Loading details...
-    </div>
-
-    <section id="results" class="results-section">
-        <h2><i>
-            Welcome new visitors
-        </i></h2>
-        
-        
-    </section>
-
-    <section id="favoritesSection" class="favorites-section hidden">
-        <h3>Your Favorites </h3>
-        <div id="favoritesList" class="results-section"></div>
-    </section>
-
-    <aside id="nutritionPanel" class="nutrition-panel hidden"></aside>
-
-    <script type="module" src="js/main.js"></script>
-<footer>
-  <div class="footer-content">
-    <span>&copy;2025 E. IJABOR</span>
-  </div>
-</footer>
+<body class="locked">
+  
+  <canvas id="snowfall"></canvas>
+  
+  <!-- CHRISTMAS GIFT ENTRANCE -->
+  
+  <div id="gift-screen">
     
-</body>
-</html>
+    <h1>A Christmas Surprise</h1>
+    
+    <p>
+      Something special is waiting inside.
+      The gift will unlock when Christmas arrives.
+    </p>
+    
+    <div class="gift-container">
+      
+      <div class="gift-box"></div>
+      <div class="gift-lid"></div>
+      <div class="gift-bow"></div>
+      
+    </div>
+    
+    <div id="christmas-countdown">
+      Loading countdown...
+    </div>
+    
+    <button id="open-gift" disabled>
+      LOCKED 🎁
+    </button>
+    
+  </div>
+  
+  
+  <!-- FLYING SLEIGH -->
+  
+  <div id="reindeer-container"></div> 
+  
+  
+  <!-- MAIN WEBSITE -->
+  
+  <main id="website-content">
+    
+    <!-- HERO -->
+    
+    <section class="hero">
+      
+      <div class="hero-content">
+        
+        <h1>Merry Christmas</h1>
+        
+        <p>
+          Welcome to Christmas Wonderland.
+          A season of joy, love, gratitude and beautiful memories.
+          May this Christmas bring warmth to every heart
+          and happiness to every home.
+        </p>
+        
+        <a href="#message" class="hero-button">
+          Explore the Wonderland
+        </a>
+        
+      </div>
+      
+    </section>
+    
+    
+    <!-- CHRISTMAS MESSAGE -->
+    
+    <section class="message-section" id="message">
+      
+      <h2 class="section-heading">
+        The Magic of Christmas
+      </h2>
+      
+      <p class="section-description">
+        Christmas is more than a celebration.
+        It is a time to appreciate the people around us
+        and share kindness with one another.
+      </p>
+      
+      <div class="message-card">
+        
+        May this beautiful season remind us of the importance
+        of love, compassion, generosity and togetherness.
+        
+        May our homes be filled with laughter,
+        our hearts with gratitude, and our days
+        with wonderful memories.
+        
+        <br><br>
+        
+        Here's to a wonderful Christmas
+        and a brighter year ahead!
+        
+      </div>
+      
+    </section>
+    
+    
+    <!-- CHRISTMAS WISHES -->
+    
+    <section class="wishes-section">
+      
+      <h2 class="section-heading">
+        Christmas Wishes
+      </h2>
+      
+      <p class="section-description">
+        May the season bring something beautiful
+        into every part of life.
+      </p>
+      
+      <div class="wishes-grid">
+        
+        <div class="wish-card">
+          <div class="icon">❤️</div>
+          <h3>Love</h3>
+          <p>
+            May love surround you and bring
+            meaningful connections into your life.
+          </p>
+        </div>
+        
+        <div class="wish-card">
+          <div class="icon">🎁</div>
+          <h3>Generosity</h3>
+          <p>
+            May the joy of giving and sharing
+            make this season unforgettable.
+          </p>
+        </div>
+        
+        <div class="wish-card">
+          <div class="icon">⭐</div>
+          <h3>Hope</h3>
+          <p>
+            May every new day bring renewed hope,
+            opportunities and inspiration.
+          </p>
+        </div>
+        
+        <div class="wish-card">
+          <div class="icon">🎄</div>
+          <h3>Happiness</h3>
+          <p>
+            May your Christmas be filled with
+            laughter, peace and wonderful memories.
+          </p>
+        </div>
+        
+      </div>
+      
+    </section>
+    
+    
+    <!-- CHRISTMAS DATE -->
+    
+    <section class="countdown-section">
+      
+      <h2 class="section-heading">
+        The Most Wonderful Time of the Year
+      </h2>
+      
+      <p>Christmas Day</p>
+      
+      <div class="christmas-date">
+        25 December 2026
+      </div>
+      
+    </section>
+    
+    
+    <!-- MUSIC -->
+    
+    <section class="music-section">
+      
+      <div class="music-icon">🎶</div>
+      
+      <h2 class="section-heading">
+        Christmas Melodies
+      </h2>
+      
+      <p>
+        Let the beautiful sounds of Christmas
+        accompany your celebration.
+      </p>
+      
+    </section>
+    
+  </main>
+  
+  
+  <!-- FOOTER -->
+  
+  <footer>
+    
+    <p>
+      Made with <span>♥</span> for the Christmas season.
+    </p>
+    
+    <p>
+      Merry Christmas and a Happy New Year!
+    </p>
+    
+  </footer>
+  
+  
+  <!-- CHRISTMAS MUSIC -->
+  
+  <audio id="christmas-audio" loop preload="auto">
+    <source src="./christmas-song.mp3" type="audio/mpeg">
+    Your browser does not support audio playback.
+  </audio>
+  
+  
+  <script src="script.js"></script>
+  
+  </body>
+  
+  </html>

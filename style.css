@@ -1,0 +1,508 @@
+
+:root {
+    --green: #082d20;
+    --dark-green: #041c14;
+    --red: #a51d2d;
+    --gold: #d4af37;
+    --cream: #fff8e8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--dark-green);
+    color: var(--cream);
+    overflow-x: hidden;
+}
+
+body.locked {
+    overflow: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* SNOWFALL */
+
+#snowfall {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* GIFT ENTRANCE */
+
+#gift-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: radial-gradient(
+        circle at center,
+        #15533b 0%,
+        #082d20 50%,
+        #03160f 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+#gift-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#gift-screen h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+#gift-screen p {
+    font-size: 0.95rem;
+    color: #f7e8c2;
+    max-width: 500px;
+    line-height: 1.8;
+}
+
+/* GIFT BOX */
+
+.gift-container {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 65px 0 45px;
+    perspective: 800px;
+}
+
+.gift-box {
+    position: absolute;
+    bottom: 0;
+    width: 180px;
+    height: 125px;
+    background: linear-gradient(135deg, #c92838, #8c101f);
+    border: 2px solid #e2b94e;
+    border-radius: 5px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+.gift-box::before {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #c69a27, #f8df83, #c69a27);
+}
+
+.gift-box::after {
+    content: "";
+    position: absolute;
+    width: calc(100% - 4px);
+    height: 20px;
+    left: 2px;
+    top: 50%;
+    background: linear-gradient(180deg, #e6c04e, #a77b16);
+}
+
+.gift-lid {
+    position: absolute;
+    top: 35px;
+    left: -10px;
+    width: 200px;
+    height: 35px;
+    background: linear-gradient(135deg, #e33b48, #9c1322);
+    border: 2px solid #e2b94e;
+    border-radius: 5px;
+    transform-origin: left bottom;
+    z-index: 3;
+    transition: transform 1s ease;
+}
+
+.gift-lid::before {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #c69a27, #f8df83, #c69a27);
+}
+
+.gift-bow {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 45px;
+    z-index: 4;
+}
+
+.gift-bow::before,
+.gift-bow::after {
+    content: "";
+    position: absolute;
+    width: 38px;
+    height: 30px;
+    border: 8px solid var(--gold);
+    border-radius: 50% 50% 0 50%;
+}
+
+.gift-bow::before {
+    left: 0;
+    transform: rotate(25deg);
+}
+
+.gift-bow::after {
+    right: 0;
+    transform: rotate(65deg);
+}
+
+.opening .gift-lid {
+    transform: rotate(-115deg) translateY(-20px);
+}
+
+.opening .gift-bow {
+    transform: translate(-50%, -90px) rotate(-25deg);
+    opacity: 0;
+    transition: 0.8s ease;
+}
+
+/* BUTTON AND COUNTDOWN */
+
+#open-gift {
+    padding: 15px 38px;
+    border: 2px solid var(--gold);
+    border-radius: 50px;
+    background: linear-gradient(135deg, #d4af37, #f5d878);
+    color: #291c08;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#open-gift:hover:not(:disabled) {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(212,175,55,0.35);
+}
+
+#open-gift:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+#open-gift.unlocked {
+    opacity: 1;
+    cursor: pointer;
+}
+
+#christmas-countdown {
+    margin: 22px 0;
+    color: var(--gold);
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* MAIN WEBSITE */
+
+#website-content {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.5s ease;
+}
+
+#website-content.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 25px;
+    background:
+        linear-gradient(rgba(3, 24, 16, 0.65), rgba(3, 24, 16, 0.85)),
+        url('./christmas-wonderland.jpg') center/cover no-repeat;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    color: var(--gold);
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    line-height: 1.9;
+    color: #fff4d8;
+    margin-bottom: 35px;
+}
+
+.hero-button {
+    display: inline-block;
+    padding: 14px 35px;
+    background: var(--red);
+    border: 1px solid var(--gold);
+    border-radius: 40px;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    background: #c52c3e;
+    transform: translateY(-3px);
+}
+
+/* GENERAL SECTIONS */
+
+section:not(.hero) {
+    padding: 90px 8%;
+}
+
+.section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.section-description {
+    max-width: 650px;
+    margin: 0 auto 45px;
+    text-align: center;
+    color: #e7ddc6;
+    line-height: 1.9;
+}
+
+/* MESSAGE */
+
+.message-section {
+    background: var(--green);
+    text-align: center;
+}
+
+.message-card {
+    max-width: 850px;
+    margin: auto;
+    padding: 45px 35px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(212,175,55,0.4);
+    border-radius: 15px;
+    line-height: 2;
+    color: #f6ead0;
+}
+
+/* WISHES */
+
+.wishes-section {
+    background: #061f16;
+}
+
+.wishes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.wish-card {
+    padding: 35px 25px;
+    text-align: center;
+    background: linear-gradient(145deg, #10422e, #08291d);
+    border: 1px solid rgba(212,175,55,0.35);
+    border-radius: 14px;
+    transition: transform 0.3s;
+}
+
+.wish-card:hover {
+    transform: translateY(-8px);
+}
+
+.wish-card .icon {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+}
+
+.wish-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+
+.wish-card p {
+    color: #e6dcc8;
+    line-height: 1.8;
+    font-size: 0.9rem;
+}
+
+/* CHRISTMAS DATE */
+
+.countdown-section {
+    background: linear-gradient(135deg, #8e1425, #5c0b18);
+    text-align: center;
+}
+
+.countdown-section .section-heading {
+    color: #ffe4a0;
+}
+
+.christmas-date {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: #fff0c7;
+    margin-top: 20px;
+}
+
+/* MUSIC */
+
+.music-section {
+    background: var(--green);
+    text-align: center;
+}
+
+.music-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.music-section p {
+    color: #e6dcc8;
+    line-height: 1.8;
+}
+
+/* REINDEER ANIMATION */
+
+#reindeer-container {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.reindeer-group {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    white-space: nowrap;
+    animation-duration: 5s;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+.reindeer-group.left-to-right {
+    left: -250px;
+    animation-name: fly-right;
+}
+
+.reindeer-group.right-to-left {
+    right: -250px;
+    flex-direction: row-reverse;
+    animation-name: fly-left;
+}
+
+@keyframes fly-right {
+    from {
+        transform: translateX(0) translateY(0);
+    }
+    
+    50% {
+        transform: translateX(50vw) translateY(-25px);
+    }
+    
+    to {
+        transform: translateX(calc(100vw + 500px)) translateY(15px);
+    }
+}
+
+@keyframes fly-left {
+    from {
+        transform: translateX(0) translateY(0);
+    }
+    
+    50% {
+        transform: translateX(-50vw) translateY(25px);
+    }
+    
+    to {
+        transform: translateX(calc(-100vw - 500px)) translateY(-15px);
+    }
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 20px;
+    text-align: center;
+    background: #03160f;
+    border-top: 1px solid rgba(212,175,55,0.3);
+    color: #c9bfa9;
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+footer span {
+    color: var(--gold);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .gift-container {
+        transform: scale(0.85);
+        margin: 45px 0 30px;
+    }
+
+    section:not(.hero) {
+        padding: 65px 6%;
+    }
+
+    .message-card {
+        padding: 30px 20px;
+    }
+
+    #sleigh {
+        font-size: 2rem;
+    }
+}
