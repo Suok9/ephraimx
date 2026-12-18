@@ -4,7 +4,7 @@
 ================================= */
 
 // December 19, 2026 at midnight Nigerian time
-const birthdayDate = new Date("2026-12-17T00:00:00+01:00");
+const birthdayDate = new Date("2026-12-19T00:00:00+01:00");
 
 // Change to true temporarily to test the website.
 const TEST_MODE = false;
