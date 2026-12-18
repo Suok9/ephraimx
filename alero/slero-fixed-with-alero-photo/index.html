@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#7d477f">
+    <meta name="description" content="A special birthday surprise created for Alero.">
+
+    <title>Happy Birthday Alero! 🎂</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="locked">
+
+    <!-- CONFETTI / CELEBRATION CANVAS -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- CELEBRATION ANIMATION CONTAINER -->
+    <div id="reindeer-container"></div>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="christmas-audio" loop preload="auto">
+        <source src="./birthday-song.mp3" type="audio/mpeg">
+        Your browser does not support audio playback.
+    </audio>
+
+
+    <!-- =================================
+         BIRTHDAY GIFT ENTRANCE
+    ================================== -->
+
+    <section id="gift-screen">
+
+        <div class="entrance-stars">✦ ✧ ✦ ✧ ✦</div>
+
+        <p class="entrance-label">
+            A SPECIAL DAY DESERVES A SPECIAL SURPRISE
+        </p>
+
+        <h1>Something Special for Alero</h1>
+
+        <p class="entrance-description">
+            A little surprise has been prepared just for you.
+            Something beautiful is waiting behind this gift.
+            Are you ready?
+        </p>
+
+        <div class="gift-container">
+
+            <div class="gift-box"></div>
+
+            <div class="gift-lid"></div>
+
+            <div class="gift-bow"></div>
+
+        </div>
+
+        <p class="countdown-heading">
+            YOUR BIRTHDAY SURPRISE UNLOCKS IN
+        </p>
+
+        <div id="countdown">
+
+            <div class="countdown-unit">
+                <span id="days">00</span>
+                <small>Days</small>
+            </div>
+
+            <div class="countdown-unit">
+                <span id="hours">00</span>
+                <small>Hours</small>
+            </div>
+
+            <div class="countdown-unit">
+                <span id="minutes">00</span>
+                <small>Minutes</small>
+            </div>
+
+            <div class="countdown-unit">
+                <span id="seconds">00</span>
+                <small>Seconds</small>
+            </div>
+
+        </div>
+
+        <button id="open-gift" disabled>
+            Your Surprise Is Waiting...
+        </button>
+
+        <p class="entrance-date">
+            December 19, 2026 · 12:00 AM WAT
+        </p>
+
+    </section>
+
+
+    <!-- =================================
+         MAIN BIRTHDAY WEBSITE
+    ================================== -->
+
+    <main id="website-content">
+
+
+        <!-- NAVIGATION -->
+
+        <header class="navbar">
+
+            <a href="#home" class="logo">
+                <span>✦</span> Alero's Day
+            </a>
+
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#celebration">Celebrate</a>
+                <a href="#wishes">Wishes</a>
+                <a href="#message">A Message</a>
+            </nav>
+
+            <span class="nav-decoration">🎂</span>
+
+        </header>
+
+
+        <!-- =================================
+             HERO SECTION
+        ================================== -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <p class="hero-subtitle">
+                    ✨ TODAY IS ALL ABOUT YOU ✨
+                </p>
+
+                <h1>
+                    Happy Birthday,
+                    <span>Alero!</span>
+                </h1>
+
+                <p class="hero-description">
+                    Today is a celebration of you, your beautiful
+                    journey and all the wonderful things that make
+                    you special. May your new chapter be filled
+                    with happiness, love and unforgettable memories.
+                </p>
+
+                <a href="#celebration" class="gold-button">
+                    Let's Celebrate!
+                </a>
+
+                <div class="hero-decoration">🎈</div>
+
+            </div>
+
+            <div class="hero-bottom">
+                <span>A day made special</span>
+                <span>✦</span>
+                <span>Just for Alero</span>
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             ALERO'S BIRTHDAY PORTRAIT
+        ================================== -->
+
+        <section class="portrait-section" id="alero-photo">
+            <div class="portrait-card">
+                <div class="portrait-frame">
+                    <img src="./alero2.jpg" alt="Alero smiling in her birthday portrait">
+                </div>
+                <div class="portrait-copy">
+                    <p class="section-label">THE GIRL OF THE DAY</p>
+                    <h2>Simply Alero ✨</h2>
+                    <p>Today, the spotlight is yours. Here's to celebrating you and all the wonderful things that make you who you are.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =================================
+             CELEBRATION SECTION
+        ================================== -->
+
+        <section class="magic-section" id="celebration">
+
+            <div class="section-heading">
+
+                <p class="section-label">
+                    LET THE CELEBRATION BEGIN
+                </p>
+
+                <h2>It's Your Special Day!</h2>
+
+                <p>
+                    Another year of life, another chapter of
+                    possibilities, and countless new memories
+                    waiting to be made.
+                </p>
+
+            </div>
+
+
+            <div class="magic-grid">
+
+                <article class="magic-card">
+
+                    <div class="magic-icon">🎂</div>
+
+                    <h3>Another Beautiful Year</h3>
+
+                    <p>
+                        May this new chapter bring growth,
+                        wonderful experiences and reasons
+                        to celebrate yourself.
+                    </p>
+
+                </article>
+
+
+                <article class="magic-card">
+
+                    <div class="magic-icon">🎈</div>
+
+                    <h3>Endless Happiness</h3>
+
+                    <p>
+                        May laughter find you often and may
+                        your days be filled with moments
+                        that make your heart happy.
+                    </p>
+
+                </article>
+
+
+                <article class="magic-card">
+
+                    <div class="magic-icon">💖</div>
+
+                    <h3>Surrounded by Love</h3>
+
+                    <p>
+                        May you always have genuine people
+                        around you who appreciate you
+                        and celebrate your existence.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             BIRTHDAY WISHES
+        ================================== -->
+
+        <section class="wishes-section" id="wishes">
+
+            <div class="section-heading">
+
+                <p class="section-label">
+                    A FEW WISHES FROM THE HEART
+                </p>
+
+                <h2>Dear Alero...</h2>
+
+                <p>
+                    On your special day, here are a few
+                    things I genuinely wish for you.
+                </p>
+
+            </div>
+
+
+            <div class="wishes-grid">
+
+                <article class="wish-card">
+
+                    <span>🌟</span>
+
+                    <h3>May You Shine</h3>
+
+                    <p>
+                        May you continue to discover your
+                        potential, pursue your dreams and
+                        shine in everything you do.
+                    </p>
+
+                </article>
+
+
+                <article class="wish-card">
+
+                    <span>🕊️</span>
+
+                    <h3>May You Find Peace</h3>
+
+                    <p>
+                        May your heart always find peace,
+                        your mind find clarity and your
+                        journey bring you fulfilment.
+                    </p>
+
+                </article>
+
+
+                <article class="wish-card">
+
+                    <span>🌷</span>
+
+                    <h3>May You Be Blessed</h3>
+
+                    <p>
+                        May wonderful opportunities,
+                        answered prayers and unexpected
+                        blessings find their way to you.
+                    </p>
+
+                </article>
+
+
+                <article class="wish-card">
+
+                    <span>✨</span>
+
+                    <h3>May Your Dreams Come True</h3>
+
+                    <p>
+                        May you have the courage to chase
+                        your dreams and the strength to
+                        turn your aspirations into reality.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+     
+
+
+        <!-- =================================
+             SPECIAL BIRTHDAY MESSAGE
+        ================================== -->
+
+        <section class="message-section" id="message">
+
+            <div class="message-card">
+
+                <div class="message-decoration">
+                    ✧ 💗 ✧
+                </div>
+
+                <p class="section-label">
+                    A LITTLE NOTE FOR YOU
+                </p>
+
+                <h2>To Alero, With Love</h2>
+
+                <p class="personal-message">
+
+                    Birthdays are beautiful reminders of how
+                    far we have come and how much life still
+                    has waiting for us.
+
+                    <br><br>
+
+                    As you begin another year, I hope you
+                    experience happiness in ways you never
+                    expected. I hope you find opportunities
+                    that excite you, people who genuinely
+                    care about you, and moments that make
+                    you appreciate every part of your journey.
+
+                    <br><br>
+
+                    Never stop believing in yourself or
+                    working towards the things that matter
+                    to you. There are so many beautiful
+                    possibilities ahead.
+
+                    <br><br>
+
+                    Today, I simply hope you feel celebrated,
+                    appreciated and happy.
+
+                </p>
+
+                <div class="message-signature">
+                    Happy Birthday, Alero! ❤️
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             BIRTHDAY CAKE SECTION
+        ================================== -->
+
+        <section class="cake-section">
+
+            <div class="cake-content">
+
+                <p class="section-label">
+                    MAKE A WISH
+                </p>
+
+                <h2>One More Wish for You!</h2>
+
+                <div class="birthday-cake">
+                    🎂
+                </div>
+
+                <p>
+                    May this new chapter be even more
+                    beautiful than the last.
+                </p>
+
+                <div class="cake-decoration">
+                    🎈 ✨ 🎁 ✨ 🎈
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             FINAL BIRTHDAY SECTION
+        ================================== -->
+
+        <section class="final-section">
+
+            <div class="final-content">
+
+                <span class="final-star">✦</span>
+
+                <h2>Here's to You, Alero!</h2>
+
+                <p>
+                    May your smile never fade, your dreams
+                    keep growing and your life be filled
+                    with beautiful memories.
+                </p>
+
+                <div class="final-decoration">
+                    💗 🎂 🎀 ✨ 🎈
+                </div>
+
+                <h3>HAPPY BIRTHDAY!</h3>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <p>
+                Made with ❤️ especially for Alero.
+            </p>
+
+            <p class="footer-year">
+                Alero's Birthday Celebration · December 19, 2026
+            </p>
+
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
